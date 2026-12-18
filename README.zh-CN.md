@@ -73,4 +73,4 @@ gradle jar
 
 ## 许可
 
-项目作者原创作品。本仓库全部代码均为本项目从零编写。
+本项目以 [The Unlicense](https://unlicense.org) 释入**公有领域**（不同于 Grim / NoCheatPlus 的 GPL-3.0）。你可以无限制地复制、修改、发布、使用、出售或分发，无论商业与否。

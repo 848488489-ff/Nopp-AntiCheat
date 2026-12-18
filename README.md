@@ -73,4 +73,4 @@ gradle jar
 
 ## License
 
-Original work by the project author. All code in this repository is written from scratch for this project.
+This project is released into the **public domain** under [The Unlicense](https://unlicense.org) (unlike Grim / NoCheatPlus which use GPL-3.0). You may copy, modify, publish, use, sell or distribute it for any purpose, commercial or not, without restriction.
