@@ -1,0 +1,263 @@
+# ---------------------------------------------------------------------------
+# Nopp Anticheat configuration
+# Every comment is English. All checks are original implementations (no code
+# is copied from Grim, NoCheatPlus, Vulcan or any other anticheat).
+#
+# Runtime requirements:
+#   - Java 8 or newer
+#   - Paper or Spigot 1.8 up to the newest version (26.x)
+#   - PacketEvents plugin (https://github.com/retrooper/packetevents), version
+#     matching your server. Nopp talks to the server through PacketEvents.
+# ---------------------------------------------------------------------------
+
+# Global behaviour.
+settings:
+  # Broadcast alerts to players with the "nopp.alerts" permission.
+  alerts: true
+  # Run the configured punishment commands on sustained violations.
+  punish: true
+  # Pull the player back to the last valid position ("setback") on violations.
+  setback: true
+  # Violations (vl) before the first setback is applied.
+  min-vl-to-setback: 5
+  # Violations before punishment commands run.
+  min-vl-to-punish: 25
+  # Only send an alert every N violations (0 = every violation).
+  alert-interval: 0
+  # Commands run when a player reaches min-vl-to-punish.
+  # Placeholders: {player} {world} {x} {y} {z} {check} {vl}
+  punish-commands:
+    - "kick {player} &c[Nopp] You have been caught cheating."
+  # Maximum punishment commands per minute per player (anti spam).
+  max-punishments-per-minute: 1
+  # Reset every check's violation level when a player goes this many ticks
+  # (200 ms each) without any flag. 0 = never.
+  decay-ticks: 600
+  # How often the per-tick decay task runs (ticks). 1 = every server tick.
+  decay-task-ticks: 1
+  # When a check detects a server-crash attempt (impossible coordinates,
+  # packet flood) the player is kicked immediately. When this is true the
+  # immediate-punish-commands below are also run (they usually ban the IP).
+  immediate-punish: false
+  # Commands for the immediate server-crash punishment.
+  # Placeholders: {player} {check} {vl}
+  immediate-punish-commands:
+    - "kick {player} &c[Nopp] Server-crash attempt blocked."
+    - "ban-ip {player} &c[Nopp] Server-crash attempt blocked."
+  # Packet-flood detection: more incoming packets per second than this,
+  # sustained for this many seconds, is a crash attempt.
+  flood-max-packets: 1000
+  flood-seconds: 2
+
+# Exemptions. These make sure normal gameplay never triggers a check.
+exempt:
+  # Ping and TPS exemptions are disabled by design: a lag spike or a Via /
+  # proxy latency reading must never disable the checks (that would be a free
+  # bypass). These two values are kept for reference only and have no effect.
+  max-ping: 500
+  min-tps: 10.0
+  # Ticks to ignore after a teleport / respawn / join.
+  teleport-ticks: 10
+  respawn-ticks: 20
+  join-ticks: 40
+  # Ticks to ignore after knockback / any server-applied velocity.
+  velocity-ticks: 8
+  # Ticks to ignore while the player is slowed by environmental blocks.
+  slime-ticks: 10
+  web-ticks: 15
+  soul-sand-ticks: 5
+  water-ticks: 15
+  lava-ticks: 15
+  # Blocks that always exempt the movement checks (creative flight etc.).
+  creative: true
+  flying: true
+  spectator: true
+  riding: true
+  elytra: true
+  swimming: true
+  # Exempt all checks for players with the "nopp.bypass" permission.
+  bypass-permission: true
+  # Movement tolerance in blocks. This covers packet ordering and small lag
+  # spikes. Lower it for a stricter anticheat, raise it for fewer false flags.
+  movement-tolerance: 0.05
+  # Extra tolerance per 100 ms of ping (movement checks).
+  ping-tolerance: 0.06
+
+# ---------------------------------------------------------------------------
+# Checks. Every check has:
+#   enabled  - register and run the check
+#   max-vl   - violation level at which the check punishes (if punish: true)
+#   buffer   - allowed "suspicion" before the violation level starts to rise
+#   setback  - pull the player back on violations of this check
+#   punish   - run the punishment commands at max-vl
+#   decay    - violations removed per second while clean (0 = no decay)
+# ---------------------------------------------------------------------------
+checks:
+  speed-a:
+    enabled: true
+    max-vl: 20
+    buffer: 4
+    setback: true
+    punish: true
+    decay: 3.0
+  speed-b:
+    enabled: true
+    max-vl: 25
+    buffer: 6
+    setback: true
+    punish: true
+    decay: 3.0
+  fly:
+    enabled: true
+    max-vl: 20
+    buffer: 5
+    setback: true
+    punish: true
+    decay: 4.0
+  nofall:
+    enabled: true
+    max-vl: 25
+    buffer: 6
+    setback: true
+    punish: true
+    decay: 4.0
+  velocity:
+    enabled: true
+    max-vl: 25
+    buffer: 8
+    setback: true
+    punish: true
+    decay: 5.0
+  step:
+    enabled: true
+    max-vl: 20
+    buffer: 5
+    setback: true
+    punish: true
+    decay: 4.0
+  scaffold:
+    enabled: true
+    max-vl: 20
+    buffer: 5
+    setback: true
+    punish: true
+    decay: 4.0
+  vclip:
+    enabled: true
+    max-vl: 10
+    buffer: 3
+    setback: true
+    punish: true
+    decay: 5.0
+  jesus:
+    enabled: true
+    max-vl: 25
+    buffer: 8
+    setback: true
+    punish: true
+    decay: 4.0
+  strafe:
+    enabled: true
+    max-vl: 25
+    buffer: 8
+    setback: true
+    punish: true
+    decay: 4.0
+  groundspoof:
+    enabled: true
+    max-vl: 20
+    buffer: 5
+    setback: true
+    punish: true
+    decay: 4.0
+  reach:
+    enabled: true
+    max-vl: 20
+    buffer: 6
+    setback: false
+    punish: true
+    decay: 4.0
+  aim:
+    enabled: true
+    max-vl: 25
+    buffer: 8
+    setback: false
+    punish: true
+    decay: 4.0
+  killaura:
+    enabled: true
+    max-vl: 20
+    buffer: 6
+    setback: false
+    punish: true
+    decay: 4.0
+  autoclicker:
+    enabled: true
+    max-vl: 25
+    buffer: 8
+    setback: false
+    punish: true
+    decay: 4.0
+  badpackets:
+    enabled: true
+    max-vl: 15
+    buffer: 4
+    setback: true
+    punish: true
+    decay: 5.0
+  timer:
+    enabled: true
+    max-vl: 25
+    buffer: 8
+    setback: false
+    punish: true
+    decay: 4.0
+  fastbreak:
+    enabled: true
+    max-vl: 20
+    buffer: 5
+    setback: true
+    punish: true
+    decay: 4.0
+  fastplace:
+    enabled: true
+    max-vl: 20
+    buffer: 5
+    setback: true
+    punish: true
+    decay: 4.0
+  airspeed:
+    enabled: true
+    max-vl: 20
+    buffer: 5
+    setback: true
+    punish: true
+    decay: 4.0
+  verticalmotion:
+    enabled: true
+    max-vl: 20
+    buffer: 5
+    setback: true
+    punish: true
+    decay: 4.0
+  bhop:
+    enabled: true
+    max-vl: 20
+    buffer: 5
+    setback: true
+    punish: true
+    decay: 4.0
+  crash:
+    enabled: true
+    max-vl: 5
+    buffer: 0
+    setback: true
+    punish: true
+    decay: 5.0
+  flood:
+    enabled: true
+    max-vl: 5
+    buffer: 0
+    setback: true
+    punish: true
+    decay: 5.0

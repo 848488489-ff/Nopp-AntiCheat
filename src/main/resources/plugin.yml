@@ -1,0 +1,21 @@
+name: Nopp
+version: '1.0.0'
+main: net.nopp.ac.NoppPlugin
+author: nopp
+description: Original multi-version anticheat with movement simulation and setbacks (Paper/Spigot 1.8 - 26.x, via PacketEvents)
+api-version: 1.13
+depend: [packetevents]
+commands:
+  nopp:
+    description: Nopp anticheat admin tools
+    usage: /<command> <alerts|info|reset|reload|setback|punish|checks>
+permissions:
+  nopp.alerts:
+    description: Receive anticheat alert messages
+    default: op
+  nopp.admin:
+    description: Manage the anticheat
+    default: op
+  nopp.bypass:
+    description: Bypass all checks (exempt)
+    default: false

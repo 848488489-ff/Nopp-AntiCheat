@@ -1,0 +1,36 @@
+plugins {
+    id 'java'
+}
+
+group = 'net.nopp'
+version = '1.0.0'
+
+repositories {
+    maven { url = 'https://repo.codemc.io/repository/maven-public/' }
+    maven { url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/' }
+    mavenCentral()
+}
+
+dependencies {
+    // Bukkit API 1.8.8: the widest common denominator. Only 1.8.8-era methods are used so the
+    // jar loads on every server from 1.8 up. Newer APIs are reached through reflection guards.
+    compileOnly 'org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT'
+    // PacketEvents protocol API (pure Java 8). The packetevents plugin jar is a runtime dependency.
+    compileOnly 'com.github.retrooper:packetevents-api:2.15.1'
+    compileOnly 'com.google.code.gson:gson:2.10.1'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 8
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xlint:-options', '-Xlint:deprecation']
+}
+
+jar {
+    archiveFileName = 'Nopp.jar'
+}
