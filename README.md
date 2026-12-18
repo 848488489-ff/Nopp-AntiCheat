@@ -1,5 +1,7 @@
 # Nopp
 
+**[简体中文](README.zh-CN.md) | English**
+
 **Nopp** is an original, multi-version Minecraft anticheat for Paper/Spigot servers. It is written from scratch (no Grim / NoCheatPlus / Vulcan code) and designed to detect modern cheats behind a protocol translator such as **ViaVersion**: the plugin itself runs on a 1.8.8 server and keeps detecting clients from 1.8 all the way up to 26.x.
 
 - **Movement simulation** - a pure vanilla-physics predictor (jump 0.42, gravity 0.08, air drag 0.98, friction 0.91/0.6) instead of a naive per-packet speed limit.
