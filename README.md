@@ -20,6 +20,10 @@ Combat: `reach`, `killaura`, `aim`, `autoclicker`.
 Player: `badpackets`, `timer`, `fastbreak`, `fastplace`.
 Exploit: `crash`, `flood`.
 
+## Requires a main anticheat
+
+> **Nopp is an add-on / supplementary layer, not a standalone anticheat.** It is designed to be used **together with a main anticheat** (for example Grim, NoCheatPlus, or your own primary anticheat). Nopp layers movement simulation, anti-ground-spoof ground truth, latency-robust net-displacement detection, setbacks and immediate crash protection **on top of** the main anticheat's broader coverage. Do not run it as a replacement for a full anticheat.
+
 ## Requirements
 
 - Java **21** to build (the jar targets Java 8).
