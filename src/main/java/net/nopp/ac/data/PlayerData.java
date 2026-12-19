@@ -184,6 +184,7 @@ public final class PlayerData {
         public int airSpeedTicks;
         public double airSpeedDist;
         public double airSpeedStartX, airSpeedStartZ, airSpeedStartY;
+        public double airSpeedMinY, airSpeedMaxY;
         public int riseTicks;
         public double riseHeight;
         public int bhopCount;
