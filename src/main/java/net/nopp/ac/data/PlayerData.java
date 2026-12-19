@@ -183,7 +183,7 @@ public final class PlayerData {
         // flight-extra state (AirSpeed / VerticalMotion / Bhop)
         public int airSpeedTicks;
         public double airSpeedDist;
-        public double airSpeedStartX, airSpeedStartZ;
+        public double airSpeedStartX, airSpeedStartZ, airSpeedStartY;
         public int riseTicks;
         public double riseHeight;
         public int bhopCount;

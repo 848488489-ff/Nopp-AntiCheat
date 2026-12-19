@@ -43,6 +43,7 @@ public final class AirSpeed extends Check {
         if (m.airSpeedTicks == 0) {
             m.airSpeedStartX = m.x;
             m.airSpeedStartZ = m.z;
+            m.airSpeedStartY = m.y;
         }
         m.airSpeedTicks++;
         m.airSpeedDist = Math.hypot(m.x - m.airSpeedStartX, m.z - m.airSpeedStartZ);
@@ -53,6 +54,13 @@ public final class AirSpeed extends Check {
                     + Math.min(data.connection().ping / 1000.0D, 0.3D) * 0.5D;
             if (avg > max * 1.08D) {
                 flag(data, "AS " + fmt(avg) + "/" + fmt(max));
+            }
+            // GrimAC-style airwalk: sustained airborne horizontal movement with no corresponding fall (the Y
+            // stays put or climbs) is walking on invisible ground — LiquidBounce NextGen AirWalk and slow fly
+            // modes. A normal jump lands within ~11 ticks (the window never fills), a fall drops the Y clearly.
+            double netVert = m.y - m.airSpeedStartY;
+            if (avg > 0.10D && netVert > -0.30D) {
+                flag(data, "AW " + fmt(avg) + "/" + fmt(netVert));
             }
             m.airSpeedTicks = 0;
             m.airSpeedDist = 0;

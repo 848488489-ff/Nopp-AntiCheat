@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'net.nopp'
-version = '1.0.1'
+version = '1.0.2'
 
 repositories {
     maven { url = 'https://repo.codemc.io/repository/maven-public/' }
