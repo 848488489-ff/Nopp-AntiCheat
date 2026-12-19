@@ -2,7 +2,6 @@ package net.nopp.ac.check;
 
 import net.nopp.ac.Nopp;
 import net.nopp.ac.check.impl.combat.Aim;
-import net.nopp.ac.check.impl.combat.AutoClicker;
 import net.nopp.ac.check.impl.combat.KillAura;
 import net.nopp.ac.check.impl.combat.Reach;
 import net.nopp.ac.check.impl.exploit.Crash;
@@ -55,7 +54,6 @@ public final class CheckRegistry {
         out.add(new Reach());
         out.add(new Aim());
         out.add(new KillAura());
-        out.add(new AutoClicker());
         out.add(new BadPackets());
         out.add(new Timer());
         out.add(new FastBreak());

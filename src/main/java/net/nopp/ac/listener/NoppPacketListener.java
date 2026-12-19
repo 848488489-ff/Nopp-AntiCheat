@@ -36,6 +36,7 @@ public final class NoppPacketListener extends SimplePacketListenerAbstract {
     public void onPacketPlayReceive(PacketPlayReceiveEvent event) {
         PlayerData data = dataOf(event.getUser().getUUID());
         if (data == null) return;
+        if (!data.scanned) return; // anticheat is disabled by default: only opted-in (nopp mode) players are scanned
         if (data.clientVersion() == null) {
             try {
                 data.setClientVersion(event.getUser().getClientVersion());

@@ -27,6 +27,11 @@ public final class PlayerData {
 
     private int ticks;
     private long joinMillis;
+    /**
+     * Whether this player is scanned at all. Default false (the anticheat is disabled): only a player who chose the
+     * nopp mode (OpenHypixel /anticheat nopp) is tracked, so nobody is scanned unless they opt in.
+     */
+    public volatile boolean scanned;
     /** Client protocol version (from PacketEvents; behind Via this may report the server version). */
     private ClientVersion clientVersion;
 

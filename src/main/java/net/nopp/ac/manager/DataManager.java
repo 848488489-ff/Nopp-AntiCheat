@@ -33,6 +33,13 @@ public final class DataManager {
         if (player != null) data.remove(player.getUniqueId());
     }
 
+    /** Turn scanning on/off for one player (the OpenHypixel /anticheat nopp mode drives this). */
+    public void setScanned(Player player, boolean scanned) {
+        if (player == null) return;
+        PlayerData d = get(player);
+        if (d != null) d.scanned = scanned;
+    }
+
     public Collection<PlayerData> all() {
         return data.values();
     }
