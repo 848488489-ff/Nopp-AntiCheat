@@ -22,7 +22,9 @@ public final class NoppBukkitListener implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onJoin(PlayerJoinEvent e) {
         // PlayerData now initialises its own check instances; just tick it.
-        Nopp.get().data().get(e.getPlayer()).tick();
+        PlayerData data = Nopp.get().data().get(e.getPlayer());
+        if (Nopp.get().config().scanByDefault) data.scanned = true;
+        data.tick();
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

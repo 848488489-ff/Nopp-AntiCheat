@@ -20,6 +20,8 @@ public final class ConfigManager {
     public boolean alerts = true;
     public boolean punish = true;
     public boolean setback = true;
+    /** Whether new players are scanned by default. False = opt-in only (a player must choose nopp to be scanned). */
+    public boolean scanByDefault = false;
     public double minVlToSetback = 5;
     public double minVlToPunish = 25;
     public int alertInterval = 0;
@@ -69,6 +71,7 @@ public final class ConfigManager {
         alerts = config.getBoolean("settings.alerts", alerts);
         punish = config.getBoolean("settings.punish", punish);
         setback = config.getBoolean("settings.setback", setback);
+        scanByDefault = config.getBoolean("settings.scan-by-default", scanByDefault);
         minVlToSetback = config.getDouble("settings.min-vl-to-setback", minVlToSetback);
         minVlToPunish = config.getDouble("settings.min-vl-to-punish", minVlToPunish);
         alertInterval = config.getInt("settings.alert-interval", alertInterval);

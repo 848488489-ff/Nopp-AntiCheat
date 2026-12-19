@@ -28,7 +28,8 @@ public final class NoppCommand implements TabExecutor {
             help(sender);
             return true;
         }
-        if (!sender.hasPermission("nopp.admin")) {
+        if (!sender.hasPermission("nopp.admin")
+                && !(args[0].equalsIgnoreCase("scan") && args.length == 1 && sender instanceof Player)) {
             sender.sendMessage(P + ChatColor.RED + "You do not have permission to manage the anticheat.");
             return true;
         }
@@ -36,6 +37,41 @@ public final class NoppCommand implements TabExecutor {
             case "alerts": {
                 Nopp.get().config().alerts = !Nopp.get().config().alerts;
                 sender.sendMessage(P + "Alerts " + (Nopp.get().config().alerts ? ChatColor.GREEN + "on" : ChatColor.RED + "off") + ChatColor.GRAY + ".");
+                return true;
+            }
+            case "scan": {
+                // /nopp scan                  -> toggle yourself (a player chooses to be scanned)
+                // /nopp scan <player>         -> admin: enable scanning for that player
+                // /nopp scan on|off <player>  -> admin: set scanning for that player
+                Player target = null;
+                boolean toggle = false, on = true;
+                if (args.length >= 2) {
+                    if ((args[1].equalsIgnoreCase("on") || args[1].equalsIgnoreCase("off")) && args.length >= 3) {
+                        target = Bukkit.getPlayerExact(args[2]);
+                        on = args[1].equalsIgnoreCase("on");
+                    } else {
+                        target = Bukkit.getPlayerExact(args[1]);
+                        on = true;
+                    }
+                } else if (sender instanceof Player) {
+                    target = (Player) sender;
+                    toggle = true;
+                }
+                if (target == null) {
+                    sender.sendMessage(P + ChatColor.RED + "Player not found. Usage: /nopp scan [player] | /nopp scan on|off <player>");
+                    return true;
+                }
+                if (target != sender && !sender.hasPermission("nopp.admin")) {
+                    sender.sendMessage(P + ChatColor.RED + "You can only toggle your own scanning.");
+                    return true;
+                }
+                PlayerData targetData = Nopp.get().data().get(target);
+                boolean now = toggle ? !targetData.scanned : on;
+                Nopp.get().data().setScanned(target, now);
+                sender.sendMessage(P + target.getName() + " scanning " + (now ? ChatColor.GREEN + "on" : ChatColor.RED + "off")
+                        + ChatColor.GRAY + " (now " + (now ? "monitored" : "not monitored") + " by Nopp).");
+                if (target != sender) target.sendMessage(P + "You are now " + (now ? ChatColor.GREEN + "monitored" : ChatColor.RED + "not monitored")
+                        + ChatColor.GRAY + " by Nopp.");
                 return true;
             }
             case "info": {

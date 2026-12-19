@@ -18,6 +18,9 @@ settings:
   punish: true
   # Pull the player back to the last valid position ("setback") on violations.
   setback: true
+  # Scan new players by default. False = opt-in: nobody is scanned unless they choose the nopp
+  # mode (/nopp scan, or OpenHypixel /anticheat nopp). Set true to monitor everyone on join.
+  scan-by-default: false
   # Violations (vl) before the first setback is applied.
   min-vl-to-setback: 5
   # Violations before punishment commands run.
