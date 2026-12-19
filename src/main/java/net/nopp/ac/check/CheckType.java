@@ -7,7 +7,8 @@ public enum CheckType {
     MOVEMENT("movement"),
     COMBAT("combat"),
     PLAYER("player"),
-    EXPLOIT("exploit");
+    EXPLOIT("exploit"),
+    INVENTORY("inventory");
 
     private final String id;
 

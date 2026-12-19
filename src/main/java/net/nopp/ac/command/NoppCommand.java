@@ -28,8 +28,7 @@ public final class NoppCommand implements TabExecutor {
             help(sender);
             return true;
         }
-        if (!sender.hasPermission("nopp.admin")
-                && !(args[0].equalsIgnoreCase("scan") && args.length == 1 && sender instanceof Player)) {
+        if (!sender.hasPermission("nopp.admin")) {
             sender.sendMessage(P + ChatColor.RED + "You do not have permission to manage the anticheat.");
             return true;
         }
@@ -40,37 +39,27 @@ public final class NoppCommand implements TabExecutor {
                 return true;
             }
             case "scan": {
-                // /nopp scan                  -> toggle yourself (a player chooses to be scanned)
-                // /nopp scan <player>         -> admin: enable scanning for that player
-                // /nopp scan on|off <player>  -> admin: set scanning for that player
-                Player target = null;
-                boolean toggle = false, on = true;
-                if (args.length >= 2) {
-                    if ((args[1].equalsIgnoreCase("on") || args[1].equalsIgnoreCase("off")) && args.length >= 3) {
-                        target = Bukkit.getPlayerExact(args[2]);
-                        on = args[1].equalsIgnoreCase("on");
-                    } else {
-                        target = Bukkit.getPlayerExact(args[1]);
-                        on = true;
-                    }
-                } else if (sender instanceof Player) {
-                    target = (Player) sender;
-                    toggle = true;
+                // /nopp scan on|off <player>  -> admin: enable/disable scanning for a player.
+                // A player can never switch their own scanning off (that would be a bypass), and a player
+                // chooses the nopp mode through the server's anticheat integration instead.
+                if (!sender.hasPermission("nopp.admin")) {
+                    sender.sendMessage(P + ChatColor.RED + "You do not have permission to manage scanning.");
+                    return true;
                 }
+                if (args.length < 3 || (!args[1].equalsIgnoreCase("on") && !args[1].equalsIgnoreCase("off"))) {
+                    sender.sendMessage(P + "Usage: /nopp scan on|off <player>");
+                    return true;
+                }
+                Player target = Bukkit.getPlayerExact(args[2]);
                 if (target == null) {
-                    sender.sendMessage(P + ChatColor.RED + "Player not found. Usage: /nopp scan [player] | /nopp scan on|off <player>");
+                    sender.sendMessage(P + ChatColor.RED + "Player not found: " + args[2]);
                     return true;
                 }
-                if (target != sender && !sender.hasPermission("nopp.admin")) {
-                    sender.sendMessage(P + ChatColor.RED + "You can only toggle your own scanning.");
-                    return true;
-                }
-                PlayerData targetData = Nopp.get().data().get(target);
-                boolean now = toggle ? !targetData.scanned : on;
+                boolean now = args[1].equalsIgnoreCase("on");
                 Nopp.get().data().setScanned(target, now);
                 sender.sendMessage(P + target.getName() + " scanning " + (now ? ChatColor.GREEN + "on" : ChatColor.RED + "off")
                         + ChatColor.GRAY + " (now " + (now ? "monitored" : "not monitored") + " by Nopp).");
-                if (target != sender) target.sendMessage(P + "You are now " + (now ? ChatColor.GREEN + "monitored" : ChatColor.RED + "not monitored")
+                target.sendMessage(P + "You are now " + (now ? ChatColor.GREEN + "monitored" : ChatColor.RED + "not monitored")
                         + ChatColor.GRAY + " by Nopp.");
                 return true;
             }

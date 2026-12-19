@@ -23,6 +23,7 @@ import net.nopp.ac.check.impl.movement.Velocity;
 import net.nopp.ac.check.impl.player.BadPackets;
 import net.nopp.ac.check.impl.player.FastBreak;
 import net.nopp.ac.check.impl.player.FastPlace;
+import net.nopp.ac.check.impl.player.Inventory;
 import net.nopp.ac.check.impl.player.Timer;
 import net.nopp.ac.data.PlayerData;
 
@@ -58,6 +59,7 @@ public final class CheckRegistry {
         out.add(new Timer());
         out.add(new FastBreak());
         out.add(new FastPlace());
+        out.add(new Inventory());
         out.add(new AirSpeed());
         out.add(new VerticalMotion());
         out.add(new Bhop());
